@@ -45,6 +45,7 @@ personal computer. The StartOS hub differs from them in four ways:
 - [Health Checks](#health-checks)
 - [Backups and Restore](#backups-and-restore)
 - [Limitations and Differences](#limitations-and-differences)
+- [Package Signing](#package-signing)
 - [Quick Reference for AI Consumers](#quick-reference-for-ai-consumers)
 
 ---
@@ -257,6 +258,10 @@ their own.
    reinstall without a backup creates a new address.
 6. **No web interface**, no LoRa/RNode, AutoInterface or I2P interfaces: the hub
    reaches the network only over TCP.
+
+## Package Signing
+
+Builds of this package that I publish on the Cryptosquid Registry are signed with my StartOS package signing key (Ed25519). The key, with a signature of it by my Cryptosquid GPG key and instructions to verify it, is at [The-Cryptosquid/The-Cryptosquid](https://github.com/The-Cryptosquid/The-Cryptosquid#startos-package-signing-key).
 
 ## Quick Reference for AI Consumers
 
