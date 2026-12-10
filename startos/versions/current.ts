@@ -1,18 +1,33 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.3.2:0',
+  version: '0.3.2:1',
   releaseNotes: {
-    en_US:
-      'Initial release for StartOS. Runs the rrcd hub with two additions: it remembers who has connected, so you can pick people when setting permissions, and it can limit rooms to the ones you create. It can also share the Reticulum connections of Nomad Network and MeshChat on the same server.',
-    es_ES:
-      'Primera versión para StartOS. Ejecuta el hub rrcd con dos añadidos: recuerda quién se ha conectado, para que puedas elegir a las personas al asignar permisos, y puede limitar las salas a las que tú creas. También puede compartir las conexiones Reticulum de Nomad Network y MeshChat en el mismo servidor.',
-    de_DE:
-      'Erste Version für StartOS. Betreibt den rrcd-Hub mit zwei Ergänzungen: Er merkt sich, wer sich verbunden hat, sodass du Personen beim Vergeben von Berechtigungen auswählen kannst, und er kann Räume auf die von dir erstellten beschränken. Außerdem kann er die Reticulum-Verbindungen von Nomad Network und MeshChat auf demselben Server mitnutzen.',
-    pl_PL:
-      'Pierwsze wydanie dla StartOS. Uruchamia hub rrcd z dwoma dodatkami: zapamiętuje, kto się połączył, dzięki czemu możesz wybierać osoby przy nadawaniu uprawnień, oraz może ograniczyć pokoje do tych, które utworzysz. Może też współdzielić połączenia Reticulum usług Nomad Network i MeshChat na tym samym serwerze.',
-    fr_FR:
-      "Première version pour StartOS. Exécute le hub rrcd avec deux ajouts : il retient qui s'est connecté, pour que vous puissiez choisir les personnes en attribuant des permissions, et il peut limiter les salons à ceux que vous créez. Il peut aussi partager les connexions Reticulum de Nomad Network et MeshChat sur le même serveur.",
+    en_US: `Packaging update; rrcd itself stays at 0.3.2.
+
+- Requires StartOS 0.4.3 or later
+- Port 4242 now accepts TCP only; it no longer opens UDP
+- Stopping the service no longer waits for a health check in progress`,
+    es_ES: `Actualización del paquete; rrcd sigue en la versión 0.3.2.
+
+- Requiere StartOS 0.4.3 o posterior
+- El puerto 4242 ahora solo acepta TCP; ya no abre UDP
+- Detener el servicio ya no espera a que termine una comprobación de estado en curso`,
+    de_DE: `Paketaktualisierung; rrcd selbst bleibt bei 0.3.2.
+
+- Erfordert StartOS 0.4.3 oder neuer
+- Port 4242 nimmt nur noch TCP an und öffnet kein UDP mehr
+- Das Stoppen des Dienstes wartet nicht mehr auf eine laufende Zustandsprüfung`,
+    pl_PL: `Aktualizacja pakietu; sam rrcd pozostaje w wersji 0.3.2.
+
+- Wymaga StartOS 0.4.3 lub nowszego
+- Port 4242 przyjmuje teraz tylko TCP i nie otwiera już UDP
+- Zatrzymanie usługi nie czeka już na trwające sprawdzanie stanu`,
+    fr_FR: `Mise à jour du paquet ; rrcd reste en version 0.3.2.
+
+- Nécessite StartOS 0.4.3 ou version ultérieure
+- Le port 4242 n'accepte plus que le TCP et n'ouvre plus d'UDP
+- L'arrêt du service n'attend plus la fin d'une vérification d'état en cours`,
   },
   migrations: {
     up: async ({ effects }) => {},

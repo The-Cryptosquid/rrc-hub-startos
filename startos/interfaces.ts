@@ -5,6 +5,7 @@ import { rnsPort } from './utils'
 export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   const rnsOrigin = await sdk.MultiHost.of(effects, 'rns').bindPort(rnsPort, {
     protocol: null,
+    transport: ['tcp'],
     addSsl: null,
     preferredExternalPort: rnsPort,
     secure: { ssl: false },
