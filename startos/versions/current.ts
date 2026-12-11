@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.3.2:3',
+  version: '0.3.2:4',
   releaseNotes: {
     en_US:
-      'Rooms made with Create Room no longer become the property of whoever joins them first: that person could moderate the room and remove it.',
+      'Network Connections can connect the hub to Reticulum Network on this server, which shares all of its Reticulum connections with the hub.',
     es_ES:
-      'Las salas creadas con Crear sala ya no pasan a ser propiedad de quien entra primero: esa persona podía moderar la sala y eliminarla.',
+      'Conexiones de red puede conectar el hub a Red Reticulum en este servidor, que comparte con el hub todas sus conexiones Reticulum.',
     de_DE:
-      'Mit „Raum erstellen“ angelegte Räume gehören nicht mehr demjenigen, der als Erster beitritt: Diese Person konnte den Raum moderieren und entfernen.',
+      'Netzwerkverbindungen kann den Hub mit Reticulum Network auf diesem Server verbinden, das alle seine Reticulum-Verbindungen mit dem Hub teilt.',
     pl_PL:
-      'Pokoje utworzone akcją Utwórz pokój nie należą już do osoby, która dołączy jako pierwsza: mogła ona moderować pokój i go usunąć.',
+      'Połączenia sieciowe mogą połączyć hub z Reticulum Network na tym serwerze, który udostępnia hubowi wszystkie swoje połączenia Reticulum.',
     fr_FR:
-      "Les salons créés avec Créer un salon n'appartiennent plus à la première personne qui les rejoint : elle pouvait modérer le salon et le supprimer.",
+      'Connexions réseau peut relier le hub à Reticulum Network sur ce serveur, qui partage avec le hub toutes ses connexions Reticulum.',
   },
   migrations: {
     up: async ({ effects }) => {},

@@ -27,7 +27,7 @@ personal computer. The StartOS hub differs from them in four ways:
 - **The hub address survives.** The hub identity is backed up with the rest of
   its state, so a restored hub keeps the address members already joined.
 - **It shares the server's Reticulum connections.** It can reach the network
-  through Nomad Network or MeshChat on the same server, and accepts direct TCP
+  through Reticulum Network, Nomad Network or MeshChat on the same server, and accepts direct TCP
   connections from members without any shared public server.
 
 ---
@@ -113,11 +113,11 @@ rrcd itself, so their models keep every key they do not name.
   user pickers read it.
 - **`rns/config`** (Reticulum config) — rendered whole by `main.ts` on every
   start from `store.json`: a TCP Server Interface on port 4242 (listening on
-  `::`, IPv4 and IPv6), one TCP Client Interface (named `Nomad Network` or
-  `MeshChat`) per enabled local service whose bridge address resolves, and one
+  `::`, IPv4 and IPv6), one TCP Client Interface (named `Reticulum Network`,
+  `Nomad Network` or `MeshChat`) per enabled local service whose bridge address resolves, and one
   per configured server. Transport is off. Hand edits are overwritten on the
   next start.
-- **`store.json`** (JSON, `startos` volume) — `nomadnet` and `meshchat`
+- **`store.json`** (JSON, `startos` volume) — `reticulum`, `nomadnet` and `meshchat`
   (booleans, the local-service switches) and `connections` (the outbound
   servers), all set by Network Connections.
 
@@ -125,13 +125,17 @@ rrcd itself, so their models keep every key they do not name.
 
 ## Dependencies
 
-Two optional dependencies, each current only while its switch in Network
-Connections is on. Neither mounts a volume or requires a health check; the hub
+Three optional dependencies, each current only while its switch in Network
+Connections is on. None mounts a volume or requires a health check; the hub
 connects to the dependency's Reticulum TCP server over the StartOS bridge,
-resolved with `sdk.host.getBridgeAddress` (host id `rns`, internal port 4242)
+resolved with `sdk.host.getBridgeAddress` (host id `peer-multi` for Reticulum
+Network, `rns` for the others; internal port 4242)
 and read reactively, so installing, removing or re-addressing the dependency
 restarts the hub onto the new address.
 
+- **Reticulum Network** (`reticulum`, `>=1.6.2:3`, kind `running`) — the
+  server's Reticulum hub, a transport node: the hub reaches its peers, the nodes
+  it discovers and every server it is linked to. The recommended connection.
 - **Nomad Network** (`nomadnet`, kind `running`) — shares Nomad Network's
   Reticulum connections. Its package enables transport by default, so the hub
   reaches everything Nomad Network is connected to.
@@ -152,8 +156,8 @@ the other service's TCP Server Interface is listening to announce sooner.
 ## Network Access and Interfaces
 
 One interface. The hub also makes outbound TCP connections to every server
-listed in Network Connections, and over the StartOS bridge to Nomad Network
-and MeshChat when their switches are on.
+listed in Network Connections, and over the StartOS bridge to Reticulum
+Network, Nomad Network and MeshChat when their switches are on.
 
 | Interface id | Type  | Port | Protocol                    | Purpose                                                                   |
 | ------------ | ----- | ---- | --------------------------- | ------------------------------------------------------------------------- |
@@ -203,8 +207,9 @@ can run while the service is stopped, and then apply on the next start.
 - **Hub Settings** — hub name, greeting, "Only Allow Rooms I Create" (the
   inverse of `allow_unregistered_rooms`, default on), and the announce interval
   (15 min to 24 h, default 30 min).
-- **Network Connections** — two switches, Connect to Nomad Network on This
-  Server and Connect to MeshChat on This Server (both off by default), and the
+- **Network Connections** — three switches, Connect to Reticulum Network on
+  This Server, Connect to Nomad Network on This Server and Connect to MeshChat
+  on This Server (all off by default), and the
   list of other Reticulum TCP servers the hub connects out to (empty by
   default). Turning a switch on makes that service an optional dependency; see
   [Dependencies](#dependencies). Running it with no change does not restart the
@@ -233,9 +238,11 @@ Connections is on.
 - **Services on This Server** (`local-servers`) — present only while a
   local-service switch is on. Evaluated once per start: passes naming the
   services the hub has configured addresses for, or fails naming any enabled
-  service without an address. It does not test the connection itself; a
-  stopped service or a MeshChat without a TCP Server Interface on port 4242
-  can still have a configured address. Check the logs for reconnect attempts.
+  service without an address (Reticulum Network that is switched on but not
+  installed: install it, or turn the switch off). It does not test the
+  connection itself; a stopped service or a MeshChat without a TCP Server
+  Interface on port 4242 can still have a configured address. Check the logs
+  for reconnect attempts.
 
 ## Backups and Restore
 
@@ -297,7 +304,8 @@ file_models:
   - /data/rns/config
   - store.json (startos volume)
 startos_managed_env_vars: none
-dependencies: [nomadnet (optional), reticulum-meshchat (optional)]
+dependencies:
+  [reticulum (optional), nomadnet (optional), reticulum-meshchat (optional)]
 interfaces:
   rns: { type: p2p, port: 4242 }
 actions:

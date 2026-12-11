@@ -59,8 +59,15 @@ export type Connection = { name: string; host: string; port: number }
 // StartOS bridge. The host id and internal port are those packages' stable
 // contract: `sdk.MultiHost.of(effects, 'rns').bindPort(rnsPort)` with
 // rnsPort = 4242 in startos/interfaces.ts and startos/utils.ts of
-// nomadnet-startos and reticulum-meshchat-startos (the latter since 2.4.0:2).
+// nomadnet-startos and reticulum-meshchat-startos (the latter since 2.4.0:2),
+// and host 'peer-multi', port 4242 in reticulum-startos.
 export const localServers = {
+  reticulum: {
+    packageId: 'reticulum',
+    hostId: 'peer-multi',
+    internalPort: 4242,
+    name: 'Reticulum Network',
+  },
   nomadnet: {
     packageId: 'nomadnet',
     hostId: 'rns',

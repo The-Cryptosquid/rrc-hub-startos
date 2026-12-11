@@ -5,6 +5,13 @@ import { sdk } from '../sdk'
 const { InputSpec, Value, List } = sdk
 
 const inputSpec = InputSpec.of({
+  reticulum: Value.toggle({
+    name: i18n('Connect to Reticulum Network on This Server'),
+    description: i18n(
+      'Use the Reticulum connections of the Reticulum Network service installed on this server: its peers, the nodes it discovers and every server it is linked to. The recommended way to connect the hub. Requires Reticulum Network to be installed and running.',
+    ),
+    default: false,
+  }),
   nomadnet: Value.toggle({
     name: i18n('Connect to Nomad Network on This Server'),
     description: i18n(
@@ -91,6 +98,7 @@ export const networkConnections = sdk.Action.withInput(
   async () => {
     const store = await storeJson.read().once()
     return {
+      reticulum: store?.reticulum ?? false,
       nomadnet: store?.nomadnet ?? false,
       meshchat: store?.meshchat ?? false,
       connections: (store?.connections ?? []).map((c) => ({
@@ -103,6 +111,7 @@ export const networkConnections = sdk.Action.withInput(
   // main.ts reads these reactively, so writing them restarts the hub.
   async ({ effects, input }) => {
     await storeJson.merge(effects, {
+      reticulum: input.reticulum,
       nomadnet: input.nomadnet,
       meshchat: input.meshchat,
       connections: input.connections.map((c) => ({

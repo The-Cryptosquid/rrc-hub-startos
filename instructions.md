@@ -21,7 +21,10 @@ history; each person's app keeps their own.
    topic, and a **Room Key** if the room should need a password.
 2. Run **Network Connections** to choose how the hub reaches the Reticulum
    network:
-   - Turn on **Connect to Nomad Network on This Server** and/or **Connect to
+   - If Reticulum Network is installed on this server, turn on **Connect to
+     Reticulum Network on This Server**: the hub then uses every connection
+     Reticulum Network has. This is the simplest choice.
+   - Or turn on **Connect to Nomad Network on This Server** and/or **Connect to
      MeshChat on This Server** to share the connections those services already
      have. MeshChat needs a TCP Server Interface on port 4242 added in MeshChat,
      and each service must have transport enabled to pass the hub's traffic on

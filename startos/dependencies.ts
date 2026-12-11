@@ -7,6 +7,24 @@ import { sdk } from './sdk'
 // server over the StartOS bridge (main.ts).
 export const dependencies = sdk.Dependencies.of()
   .addDependency(
+    sdk.Dependency.optional('reticulum', {
+      description: i18n(
+        'The hub connects to Reticulum Network to reach every network this server is connected to',
+      ),
+      metadata: {
+        title: 'Reticulum Network',
+        icon: 'https://raw.githubusercontent.com/markqvist/Reticulum/f62d9946ac612fffe7e239a6d6d0bbb90ffa9b96/docs/source/graphics/rns_logo_512.png',
+      },
+      // The release that became the server's Reticulum hub; earlier ones
+      // already served 'peer-multi' on 4242, but this is the one tested with it.
+      versionRange: '>=1.6.2:3',
+      kind: 'running',
+      healthChecks: [],
+      enabled: async ({ effects }) =>
+        !!(await storeJson.read((s) => s.reticulum).const(effects)),
+    }),
+  )
+  .addDependency(
     sdk.Dependency.optional('nomadnet', {
       description: i18n(
         "The hub connects to Nomad Network's Reticulum server to reach the networks it is connected to",

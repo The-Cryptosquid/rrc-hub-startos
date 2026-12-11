@@ -123,6 +123,11 @@ const dict = {
   "The hub connects to MeshChat's Reticulum server to reach the networks it is connected to": 108,
   // init/watchRooms.ts
   'Create a room so people have somewhere to talk': 109,
+
+  // Reticulum Network on this server
+  'Connect to Reticulum Network on This Server': 110,
+  'Use the Reticulum connections of the Reticulum Network service installed on this server: its peers, the nodes it discovers and every server it is linked to. The recommended way to connect the hub. Requires Reticulum Network to be installed and running.': 111,
+  'The hub connects to Reticulum Network to reach every network this server is connected to': 112,
 } as const
 
 /**

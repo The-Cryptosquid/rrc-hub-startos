@@ -116,6 +116,9 @@ export default {
     '108':
       'El hub se conecta al servidor Reticulum de MeshChat para llegar a las redes a las que este está conectado',
     '109': 'Crea una sala para que la gente tenga dónde hablar',
+    110: 'Conectar a Red Reticulum en este servidor',
+    111: 'Usa las conexiones Reticulum del servicio Red Reticulum instalado en este servidor: sus pares, los nodos que descubre y todos los servidores con los que está enlazado. La forma recomendada de conectar el hub. Requiere que Red Reticulum esté instalado y en ejecución.',
+    112: 'El hub se conecta a Red Reticulum para llegar a todas las redes a las que está conectado este servidor',
   },
   de_DE: {
     '0': 'Starte RRC Hub!',
@@ -232,6 +235,9 @@ export default {
     '108':
       'Der Hub verbindet sich mit dem Reticulum-Server von MeshChat, um die Netzwerke zu erreichen, mit denen dieser verbunden ist',
     '109': 'Erstelle einen Raum, damit die Leute einen Ort zum Reden haben',
+    110: 'Mit Reticulum Network auf diesem Server verbinden',
+    111: 'Nutzt die Reticulum-Verbindungen des auf diesem Server installierten Dienstes Reticulum Network: seine Peers, die Knoten, die er entdeckt, und alle Server, mit denen er verbunden ist. Der empfohlene Weg, den Hub zu verbinden. Erfordert, dass Reticulum Network installiert ist und läuft.',
+    112: 'Der Hub verbindet sich mit Reticulum Network, um alle Netze zu erreichen, mit denen dieser Server verbunden ist',
   },
   pl_PL: {
     '0': 'Uruchamianie RRC Hub!',
@@ -349,6 +355,9 @@ export default {
     '108':
       'Hub łączy się z serwerem Reticulum MeshChat, aby dotrzeć do sieci, z którymi jest on połączony',
     '109': 'Utwórz pokój, aby ludzie mieli gdzie rozmawiać',
+    110: 'Połącz z Reticulum Network na tym serwerze',
+    111: 'Korzysta z połączeń Reticulum usługi Reticulum Network zainstalowanej na tym serwerze: jej węzłów, wykrytych przez nią węzłów i wszystkich serwerów, z którymi jest połączona. Zalecany sposób łączenia huba. Wymaga zainstalowanej i uruchomionej usługi Reticulum Network.',
+    112: 'Hub łączy się z Reticulum Network, aby dotrzeć do wszystkich sieci, z którymi połączony jest ten serwer',
   },
   fr_FR: {
     '0': 'Démarrage de RRC Hub !',
@@ -466,5 +475,8 @@ export default {
     '108':
       'Le hub se connecte au serveur Reticulum de MeshChat pour atteindre les réseaux auxquels il est connecté',
     '109': 'Créez un salon pour que les gens aient un endroit où parler',
+    110: 'Se connecter à Reticulum Network sur ce serveur',
+    111: 'Utilise les connexions Reticulum du service Reticulum Network installé sur ce serveur : ses pairs, les nœuds qu’il découvre et tous les serveurs auxquels il est relié. La façon recommandée de connecter le hub. Nécessite que Reticulum Network soit installé et en cours d’exécution.',
+    112: 'Le hub se connecte à Reticulum Network pour atteindre tous les réseaux auxquels ce serveur est connecté',
   },
 } satisfies Record<string, LangDict>
