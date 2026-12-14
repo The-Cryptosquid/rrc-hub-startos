@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="icon.png" alt="RRC Hub Logo" width="21%">
+  <img src=".github/social-preview.png" alt="RRC Hub on StartOS" width="100%">
 </p>
 
 # RRC Hub: Reticulum Community Channels on StartOS
@@ -45,6 +45,7 @@ personal computer. The StartOS hub differs from them in four ways:
 - [Health Checks](#health-checks)
 - [Backups and Restore](#backups-and-restore)
 - [Limitations and Differences](#limitations-and-differences)
+- [Package Signing](#package-signing)
 - [Quick Reference for AI Consumers](#quick-reference-for-ai-consumers)
 
 ---
@@ -274,6 +275,10 @@ Where the hub differs from running upstream rrcd yourself.
    reaches the network only over TCP.
 
 ---
+
+## Package Signing
+
+Builds of this package that I publish on the Cryptosquid Registry are signed with my StartOS package signing key (Ed25519). The key, with a signature of it by my Cryptosquid GPG key and instructions to verify it, is at [The-Cryptosquid/The-Cryptosquid](https://github.com/The-Cryptosquid/The-Cryptosquid#startos-package-signing-key).
 
 ## Quick Reference for AI Consumers
 
